@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>bloom. — Curated Floral Artistry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="loader" class="loader" aria-live="polite">
+    <span class="loader-logo">bloom.</span>
+  </div>
+
+  <!-- STAGE MODE: fixed non-scrolling video stage -->
+  <div id="stageWrapper" class="stage-wrapper">
+    <main id="stage" class="stage" aria-label="bloom. floral showcase">
+      <div id="layersContainer" class="layers-container"></div>
+      <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+      <!-- Scene content overlay (appears after baked wordmark dissolves ~3s, fades out before transitions) -->
+      <div id="sceneOverlay" class="scene-overlay" aria-live="polite">
+        <span id="ovLabel" class="ov-item ov-label"></span>
+        <h1 id="ovHeadline" class="ov-item ov-headline"></h1>
+        <p id="ovDesc" class="ov-item ov-desc"></p>
+        <div class="ov-item ov-meta">
+          <span id="ovBouquetName" class="ov-name"></span>
+          <span class="ov-sep">·</span>
+          <span id="ovPrice" class="ov-price"></span>
+        </div>
+        <button type="button" id="ovShopBtn" class="ov-item ov-cta magnetic-btn">Shop this bouquet &rarr;</button>
+      </div>
+
+      <nav id="sceneDots" class="scene-dots" aria-label="Scene navigation">
+        <button type="button" class="scene-dot is-active" data-index="0" aria-label="Scene 1"></button>
+        <button type="button" class="scene-dot" data-index="1" aria-label="Scene 2"></button>
+        <button type="button" class="scene-dot" data-index="2" aria-label="Scene 3"></button>
+        <button type="button" class="scene-dot" data-index="3" aria-label="Scene 4"></button>
+        <button type="button" class="scene-dot" data-index="4" aria-label="Scene 5"></button>
+      </nav>
+    </main>
+  </div>
+
+  <!-- CONTENT MODE: scrollable florist storefront sections after scene 5 -->
+  <div id="contentScroller" class="content-scroller" aria-hidden="true">
+    <section id="sec-collections" class="content-section reveal-on-view">
+      <div class="section-shell">
+        <div class="section-head">
+          <span class="eyebrow">01 — Curated Arrangements</span>
+          <h2 class="section-title">The Signature <em>collections.</em></h2>
+        </div>
+        <div id="collectionsGrid" class="collections-grid"></div>
+      </div>
+    </section>
+
+    <section id="sec-builder" class="content-section section-bordered reveal-on-view">
+      <div class="section-shell">
+        <div class="section-head">
+          <span class="eyebrow">02 — Atelier Bespoke</span>
+          <h2 class="section-title">Build a <em>bouquet.</em></h2>
+        </div>
+        <div class="builder-layout">
+          <div class="builder-controls">
+            <div class="builder-group">
+              <span class="builder-label">Select Flowers</span>
+              <div id="flowerChips" class="chip-grid"></div>
+            </div>
+            <div class="builder-group">
+              <span class="builder-label">Wrap Finish</span>
+              <div id="wrapChips" class="chip-grid"></div>
+            </div>
+            <div class="builder-group">
+              <span class="builder-label">Bouquet Size</span>
+              <div id="builderSizeChips" class="chip-grid">
+                <button type="button" class="chip-btn" data-builder-size="S">S — Petite</button>
+                <button type="button" class="chip-btn is-active" data-builder-size="M">M — Signature</button>
+                <button type="button" class="chip-btn" data-builder-size="L">L — Grand</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="builder-summary">
+            <span class="eyebrow">Live Composition</span>
+            <h3 id="builderTitle" class="summary-title">Custom Atelier Bouquet</h3>
+            <p id="builderBreakdown" class="summary-desc"></p>
+            <div class="summary-row">
+              <span>Estimated Total</span>
+              <strong id="builderTotal">₹0</strong>
+            </div>
+            <button type="button" id="builderAddBtn" class="primary-btn magnetic-btn">Add to bag</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-story" class="content-section section-bordered reveal-on-view">
+      <div class="section-shell">
+        <div class="story-split">
+          <div>
+            <span class="eyebrow">03 — Our Story</span>
+            <blockquote class="story-quote">
+              “A flower should never feel arranged; it should feel suspended <em>mid-breath.</em>”
+            </blockquote>
+          </div>
+          <div class="story-right">
+            <p class="story-copy">
+              Founded as an intimate floral studio, <strong>bloom.</strong> composes every bouquet at dawn from single-origin stems, conditioned in chilled mineral water and finished in hand-torn French silk.
+            </p>
+            <div class="story-stats">
+              <div>
+                <strong>12,000+</strong>
+                <span>Bouquets delivered</span>
+              </div>
+              <div>
+                <strong>Same-day</strong>
+                <span>Hand courier dispatch</span>
+              </div>
+              <div>
+                <strong>100%</strong>
+                <span>Fresh &amp; foam-free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-testimonials" class="content-section section-bordered reveal-on-view">
+      <div class="section-shell">
+        <div class="section-head">
+          <span class="eyebrow">04 — Occasions &amp; Notes</span>
+          <h2 class="section-title">Kind <em>words.</em></h2>
+        </div>
+        <div class="testimonials-viewport">
+          <div id="testimonialsTrack" class="testimonials-track">
+            <article class="testimonial-card">
+              <p>“The crimson roses opened slowly over ten days and filled the entire dining room.”</p>
+              <span>Aarav M. (Placeholder) · Anniversary</span>
+            </article>
+            <article class="testimonial-card">
+              <p>“Packaging felt like unwrapping couture. The lilies arrived hydrated and spotless.”</p>
+              <span>Meera K. (Placeholder) · Gallery Opening</span>
+            </article>
+            <article class="testimonial-card">
+              <p>“Ordered the Sunlit Atelier at noon and it reached our studio before evening light.”</p>
+              <span>Rohan S. (Placeholder) · Studio Gift</span>
+            </article>
+            <article class="testimonial-card">
+              <p>“Every petal of the Blush Peony bouquet looked straight out of a Dutch still life.”</p>
+              <span>Diya P. (Placeholder) · Bridal Suite</span>
+            </article>
+            <article class="testimonial-card" aria-hidden="true">
+              <p>“The crimson roses opened slowly over ten days and filled the entire dining room.”</p>
+              <span>Aarav M. (Placeholder) · Anniversary</span>
+            </article>
+            <article class="testimonial-card" aria-hidden="true">
+              <p>“Packaging felt like unwrapping couture. The lilies arrived hydrated and spotless.”</p>
+              <span>Meera K. (Placeholder) · Gallery Opening</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="sec-footer" class="site-footer section-bordered reveal-on-view">
+      <div class="section-shell footer-grid">
+        <div>
+          <span class="footer-wordmark">bloom.</span>
+          <p class="footer-tagline">Curated floral artistry for the discerning.</p>
+        </div>
+        <form id="newsletterForm" class="newsletter-form" novalidate>
+          <label for="newsletterEmail" class="builder-label">Seasonal Dispatch</label>
+          <div class="newsletter-row">
+            <input id="newsletterEmail" type="email" placeholder="you@example.com" required />
+            <button type="submit" class="primary-btn magnetic-btn">Join</button>
+          </div>
+          <p id="newsletterStatus" class="form-status" hidden></p>
+        </form>
+        <div class="footer-links">
+          <a href="#sec-collections" data-section="sec-collections">Instagram</a>
+          <a href="#sec-story" data-section="sec-story">Pinterest</a>
+          <a href="#sec-builder" data-section="sec-builder">Atelier Journal</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-in quick product card (from "Shop this bouquet") -->
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+
+  <aside id="productDrawer" class="side-drawer" role="dialog" aria-modal="true" aria-labelledby="prodName" hidden>
+    <div class="drawer-head">
+      <span id="prodLabel" class="eyebrow"></span>
+      <button type="button" class="close-btn" data-close-drawer aria-label="Close">✕</button>
+    </div>
+    <div class="product-preview">
+      <img id="prodThumb" src="" alt="" />
+    </div>
+    <h2 id="prodName" class="drawer-title"></h2>
+    <p id="prodDesc" class="drawer-desc"></p>
+    <div class="prod-price-row">
+      <span>Price</span>
+      <strong id="prodPrice">₹0</strong>
+    </div>
+    <div class="builder-group">
+      <span class="builder-label">Size</span>
+      <div id="prodSizeRow" class="chip-grid">
+        <button type="button" class="chip-btn" data-prod-size="S">S</button>
+        <button type="button" class="chip-btn is-active" data-prod-size="M">M</button>
+        <button type="button" class="chip-btn" data-prod-size="L">L</button>
+      </div>
+    </div>
+    <div class="prod-qty-row">
+      <span class="builder-label">Quantity</span>
+      <div class="qty-controls">
+        <button type="button" id="prodQtyDec" aria-label="Decrease">−</button>
+        <span id="prodQtyVal">1</span>
+        <button type="button" id="prodQtyInc" aria-label="Increase">+</button>
+      </div>
+    </div>
+    <button type="button" id="prodAddBtn" class="primary-btn full-btn magnetic-btn">Add to bag</button>
+  </aside>
+
+  <!-- Slide-in Cart / Bag Drawer -->
+  <aside id="bagDrawer" class="side-drawer" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">Your Selection</span>
+        <h2 id="bagTitle" class="drawer-title">Shopping Bag</h2>
+      </div>
+      <button type="button" class="close-btn" data-close-drawer aria-label="Close bag">✕</button>
+    </div>
+    <div id="bagItems" class="bag-items"></div>
+    <div class="bag-footer">
+      <div class="summary-row">
+        <span>Total</span>
+        <strong id="bagSubtotal">₹0</strong>
+      </div>
+      <button type="button" id="checkoutBtn" class="primary-btn full-btn magnetic-btn">Checkout</button>
+      <p id="checkoutStatus" class="form-status" hidden></p>
+    </div>
+  </aside>
+
+  <!-- Search Modal -->
+  <aside id="searchDrawer" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="searchTitle" hidden>
+    <div class="drawer-head">
+      <h2 id="searchTitle" class="drawer-title">Search Arrangements</h2>
+      <button type="button" class="close-btn" data-close-drawer aria-label="Close search">✕</button>
+    </div>
+    <input id="searchInput" class="search-input" type="search" placeholder="Search roses, lilies, sunflowers, peonies..." autocomplete="off" />
+    <div id="searchResults" class="search-results"></div>
+  </aside>
+
+  <!-- Subtle mouse petal trail canvas & custom round cursor -->
+  <canvas id="trailCanvas" class="trail-canvas" aria-hidden="true"></canvas>
+  <div id="cursorDot" class="cursor-dot" aria-hidden="true"></div>
+  <div id="cursorRing" class="cursor-ring" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
